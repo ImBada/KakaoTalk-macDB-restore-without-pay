@@ -15,6 +15,20 @@
 - 최초 검증은 아주 작은 공유 chatId 하나만 대상으로 해도 되지만, 최종 반영은 전체 병합 work DB를 별도로 만들어 검증한 뒤 진행한다.
 - attachments/media 파일은 DB 병합 범위에 포함하지 않는다.
 
+## 0. 공개용 플레이스홀더 채우기
+
+이 문서는 GitHub 공개를 위해 개인값을 플레이스홀더로 바꾼 상태다. 실제 재현 시에는 아래 값을 본인 환경에 맞게 채운다.
+
+- `<KAKAO_INTERNAL_USER_ID>`: cache/plist에서 찾은 실제 Kakao 내부 userId
+- `<OLD_78_HEX_DB_FILENAME>`: 원본 Mac export에서 선택한 78자리 DB 파일명
+- `<NEW_SUCCESS_DB_FILENAME>` 또는 `<NEW_DB_FILENAME>`: 새 Mac에서 key test에 성공한 78자리 DB 파일명
+- `<TARGET_CHAT_ID>`: 작은 테스트에 사용할 chatId. 전체 복원만 할 경우에도 검증용으로 하나 지정한다.
+- `<NEW_KEY>`, `<OLD_KEY>`: `key-test-results.txt`, `oldmac-key-test-results.txt`에서 확인한 SQLCipher key. 공개 저장소에 절대 올리지 않는다.
+- `<WORKSPACE_DIR>`: 이 문서와 `work/kakao_full_restore.py`가 있는 로컬 checkout 경로
+- `<TRANSFER_DRIVE>`: old Mac export를 옮긴 외장 디스크 또는 마운트 이름
+
+플레이스홀더를 채우지 않은 공개 문서는 절차 설명용이며, 그대로 붙여넣어 실행하는 문서가 아니다.
+
 ## 기본 경로
 
 ```bash
@@ -584,8 +598,12 @@ quick_check=ok
 현재 세션에서 사용한 자동화 스크립트:
 
 ```bash
+export KAKAO_NEW_DB_FILENAME="<NEW_DB_FILENAME>"
+export KAKAO_TARGET_CHAT_ID="<TARGET_CHAT_ID>"
 python3 <WORKSPACE_DIR>/work/kakao_full_restore.py
 ```
+
+이 스크립트는 GitHub에 함께 올려야 한다. 문서만 올리면 전체 복원 work DB 생성 단계는 재현할 수 없다.
 
 성공 산출물:
 
